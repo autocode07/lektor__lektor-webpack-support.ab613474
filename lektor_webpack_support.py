@@ -14,7 +14,10 @@ class WebpackSupportPlugin(Plugin):
         self.webpack_process = None
 
     def is_enabled(self, extra_flags):
-        return bool(extra_flags.get('webpack'))
+        """TODO: Implement this function"""
+        if extra_flags is None:
+            return False
+        return extra_flags.get('webpack', False)
 
     def run_webpack(self, watch=False):
         webpack_root = os.path.join(self.env.root_path, 'webpack')
