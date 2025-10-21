@@ -30,8 +30,6 @@ class WebpackSupportPlugin(Plugin):
         has_yarn_lockfile = os.path.exists(os.path.join(
             webpack_root, 'yarn.lock'))
         pkg_manager = 'npm'
-        if locate_executable('yarn') is not None and has_yarn_lockfile:
-            pkg_manager = 'yarn'
 
         reporter.report_generic('Running {} install'.format(pkg_manager))
         portable_popen([pkg_manager, 'install'], cwd=webpack_root).wait()
