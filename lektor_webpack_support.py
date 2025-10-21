@@ -29,7 +29,6 @@ class WebpackSupportPlugin(Plugin):
         # Use yarn over npm if it's availabe and there is a yarn lockfile
         has_yarn_lockfile = os.path.exists(os.path.join(
             webpack_root, 'yarn.lock'))
-        pkg_manager = 'npm'
         if locate_executable('yarn') is not None and has_yarn_lockfile:
             pkg_manager = 'yarn'
 
