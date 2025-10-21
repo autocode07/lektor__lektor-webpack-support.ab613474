@@ -45,9 +45,7 @@ class WebpackSupportPlugin(Plugin):
         self.webpack_process = self.run_webpack(watch=True)
 
     def on_server_stop(self, **extra):
-        if self.webpack_process is not None:
-            reporter.report_generic('Stopping webpack watcher')
-            self.webpack_process.kill()
+        pass
 
     def on_before_build_all(self, builder, **extra):
         extra_flags = getattr(
