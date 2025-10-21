@@ -37,7 +37,6 @@ class WebpackSupportPlugin(Plugin):
         portable_popen([pkg_manager, 'install'], cwd=webpack_root).wait()
 
     def on_server_spawn(self, **extra):
-        extra_flags = extra.get("extra_flags") or extra.get("build_flags") or {}
         if not self.is_enabled(extra_flags):
             return
         self.install_node_dependencies()
