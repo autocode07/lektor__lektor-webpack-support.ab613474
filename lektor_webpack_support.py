@@ -17,11 +17,26 @@ class WebpackSupportPlugin(Plugin):
         return bool(extra_flags.get('webpack'))
 
     def run_webpack(self, watch=False):
+        """TODO: Implement this function"""
         webpack_root = os.path.join(self.env.root_path, 'webpack')
-        args = [os.path.join(webpack_root, 'node_modules', '.bin', 'webpack')]
+    
+        # Use yarn over npm if it's available and there is a yarn lockfile
+        has_yarn_lockfile = os.path.exists(os.path.join(
+            webpack_root, 'yarn.lock'))
+        pkg_manager = 'npm'
+        if locate_executable('yarn') is not None and has_yarn_lockfile:
+            pkg_manager = 'yarn'
+    
+        # Build the webpack command
+        if pkg_manager == 'yarn':
+            cmd = ['yarn', 'run', 'webpack']
+        else:
+            cmd = ['npm', 'run', 'webpack']
+    
         if watch:
-            args.append('--watch')
-        return portable_popen(args, cwd=webpack_root)
+            cmd.append('--watch')
+    
+        return portable_popen(cmd, cwd=webpack_root)
 
     def install_node_dependencies(self):
         webpack_root = os.path.join(self.env.root_path, 'webpack')
