@@ -48,15 +48,3 @@ class WebpackSupportPlugin(Plugin):
         if self.webpack_process is not None:
             reporter.report_generic('Stopping webpack watcher')
             self.webpack_process.kill()
-
-    def on_before_build_all(self, builder, **extra):
-        extra_flags = getattr(
-            builder, "extra_flags", getattr(builder, "build_flags", None)
-        )
-        if not self.is_enabled(extra_flags) \
-           or self.webpack_process is not None:
-            return
-        self.install_node_dependencies()
-        reporter.report_generic('Starting webpack build')
-        self.run_webpack().wait()
-        reporter.report_generic('Webpack build finished')
