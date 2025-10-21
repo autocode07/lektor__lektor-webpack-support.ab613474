@@ -5,7 +5,7 @@ from lektor.reporter import reporter
 from lektor.utils import locate_executable, portable_popen
 
 
-class WebpackSupportPlugin(Plugin):
+class WebpackSupportPlugin():
     name = 'Webpack Support Plugin'
     description = 'Super simple plugin that runs a webpack watcher'
 
