@@ -50,9 +50,6 @@ class WebpackSupportPlugin(Plugin):
             self.webpack_process.kill()
 
     def on_before_build_all(self, builder, **extra):
-        extra_flags = getattr(
-            builder, "extra_flags", getattr(builder, "build_flags", None)
-        )
         if not self.is_enabled(extra_flags) \
            or self.webpack_process is not None:
             return
